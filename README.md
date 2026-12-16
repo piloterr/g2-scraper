@@ -14,7 +14,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [G2 Product Info API](#g2-product-info-api) | `/v2/g2/product/info` | 2 | Read a G2 product reviews page |
+| [G2 Product Info API](#g2-product-info-api) | `/v2/g2/product/info` | 200 | Read a G2 product reviews page |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 Read a G2 product reviews page: rating, pricing, categories, alternatives, screenshots, and the reviews shown on the page.
 
-`GET | POST https://api.piloterr.com/v2/g2/product/info` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/g2/product/info` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -340,7 +340,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/g2/product/info` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/g2/product/info` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the G2 API return?
 
