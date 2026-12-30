@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="G2 Scraper API by Piloterr – scrape G2 data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=g2-scraper"><img src="images/banner.png" alt="G2 Scraper API by Piloterr – scrape G2 data as JSON" width="100%"></a>
 </p>
 
 # G2 Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=g2-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr G2 Scraper API** lets you extract public data from G2 as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
@@ -30,7 +30,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=g2-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -54,7 +54,7 @@ Read a G2 product reviews page: rating, pricing, categories, alternatives, scree
 |---|---|---|---|
 | `query` | string | ✅ | Product slug or a www.g2.com product URL. |
 | `nps_score` | number | — | Keep reviews of one star rating, from 1 to 5. Omit it to read the unfiltered reviews page. |
-| `return_page_source` | boolean | — | Return the rendered HTML instead of the parsed product. |
+| `return_page_source` | boolean | — | Return the rendered HTML, in a result field, instead of the parsed product. |
 
 ### Python example
 
@@ -272,8 +272,8 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `rating` | number |  |
-| `reviews[]` | object[] |  |
+| `rating` | number | Public rating out of 5. |
+| `reviews[]` | object[] | Reviews shown on the page: id, link, title, rating, publish date, reviewer and question answers. |
 | `reviews[].reviewer` | object |  |
 | `reviews[].review_id` | integer |  |
 | `reviews[].review_link` | string |  |
@@ -281,21 +281,21 @@ Example response from the API reference, abridged — real values depend on the 
 | `reviews[].review_title` | string |  |
 | `reviews[].review_rating` | integer |  |
 | `reviews[].review_question_answers[]` | object[] |  |
-| `what_is` | string |  |
-| `category` | string |  |
-| `breadcrumb[]` | object[] |  |
+| `what_is` | string | First paragraph of the product description. |
+| `category` | string | Main category, from the breadcrumb. |
+| `breadcrumb[]` | object[] | Page breadcrumb: position, name and url. |
 | `breadcrumb[].url` | string |  |
 | `breadcrumb[].name` | string |  |
 | `breadcrumb[].position` | integer |  |
-| `categories` | string[] |  |
-| `company_id` | integer |  |
-| `is_claimed` | boolean |  |
-| `product_id` | integer |  |
-| `screenshots[]` | object[] |  |
+| `categories` | string[] | All categories of the product. |
+| `company_id` | integer | Vendor identifier on G2. |
+| `is_claimed` | boolean | True when the page is marked as claimed. |
+| `product_id` | integer | Product identifier on G2. |
+| `screenshots[]` | object[] | Screenshots: url, title and description. |
 | `screenshots[].url` | string |  |
 | `screenshots[].title` | string |  |
 | `screenshots[].description` | string |  |
-| `alternatives[]` | object[] |  |
+| `alternatives[]` | object[] | Competing products listed by G2: product_name, product_link, rating and reviews_count. |
 | `alternatives[].rating` | number |  |
 
 ## Code examples in other languages
@@ -325,7 +325,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — G2 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — G2 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=g2-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -341,7 +341,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/g2/product/info` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/g2/product/info` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=g2-scraper) for plans.
 
 ### What data does the G2 API return?
 
@@ -384,20 +384,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=g2-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=g2-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=g2-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=g2-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>G2 is a trademark of its respective owner. This repository is not affiliated with or endorsed by G2. Examples are released under the MIT license.</sub>
